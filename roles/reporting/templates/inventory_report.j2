@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Linux Inventory Report</title>
+</head>
+<body>
+    <h1>Linux Servers Inventory Report</h1>
+
+    {% for server in groups['linuxserver'] %}
+    {% set data = hostvars[server] %}
+
+    <h2>Server: {{ server }}</h2>
+
+    <h3>System Information</h3>
+    {% for key, value in data.system_info | default({}) | dictsort %}
+    <p><strong>{{ key }}:</strong> {{ value }}</p>
+    {% endfor %}
+
+    <h3>Installed Software</h3>
+    <table border="1" cellpadding="5">
+        <tr>
+            <th>Package</th>
+            <th>Version</th>
+            <th>Architecture</th>
+        </tr>
+        {% for name, packages in data.software_inventory | default({}) | dictsort %}
+            {% for package in packages %}
+            <tr>
+                <td>{{ name }}</td>
+                <td>{{ package.version | default('Unknown') }}</td>
+                <td>{{ package.arch | default('Unknown') }}</td>
+            </tr>
+            {% endfor %}
+        {% endfor %}
+    </table>
+
+    <h3>Services Inventory</h3>
+    <table border="1" cellpadding="5">
+        <tr>
+            <th>Service</th>
+            <th>State</th>
+            <th>Status</th>
+        </tr>
+        {% for name, service in data.services_inventory | default({}) | dictsort %}
+        <tr>
+            <td>{{ name }}</td>
+            <td>{{ service.state | default('Unknown') }}</td>
+            <td>{{ service.status | default('Unknown') }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    {% endfor %}
+</body>
+</html>

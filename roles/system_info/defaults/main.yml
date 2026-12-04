@@ -1,0 +1,10 @@
+---
+# System information to collect
+
+system_info_fields:
+  - hostname
+  - distribution
+  - distribution_version
+  - architecture
+  - kernel
+  - ip_address

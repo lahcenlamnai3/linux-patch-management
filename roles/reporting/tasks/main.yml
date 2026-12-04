@@ -1,0 +1,40 @@
+---
+- name: Create reports directories
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    mode: '0755'
+  loop:
+    - "{{ report_inventory_dir }}"
+    - "{{ report_updates_dir }}"
+    - "{{ report_installations_dir }}"
+  delegate_to: localhost
+  run_once: true
+  become: false
+
+- name: Generate inventory report
+  ansible.builtin.template:
+    src: inventory_report.j2
+    dest: "{{ report_inventory_dir }}/inventory_report.html"
+    mode: '0644'
+  delegate_to: localhost
+  run_once: true
+  become: false
+
+- name: Generate updates report
+  ansible.builtin.template:
+    src: updates_report.j2
+    dest: "{{ report_updates_dir }}/updates_report.html"
+    mode: '0644'
+  delegate_to: localhost
+  run_once: true
+  become: false
+
+- name: Generate installation report
+  ansible.builtin.template:
+    src: installation_report.j2
+    dest: "{{ report_installations_dir }}/installation_report.html"
+    mode: '0644'
+  delegate_to: localhost
+  run_once: true
+  become: false

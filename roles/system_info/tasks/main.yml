@@ -1,0 +1,17 @@
+---
+- name: Collect system information
+  ansible.builtin.setup:
+    gather_subset:
+      - min
+      - network
+
+- name: Store system information
+  ansible.builtin.set_fact:   # Ce module permet de créer une variable Ansible pendant l'exécution du playbook.
+    system_info:
+      hostname: "{{ ansible_hostname }}"
+      distribution: "{{ ansible_distribution }}"
+      distribution_version: "{{ ansible_distribution_version }}"
+      architecture: "{{ ansible_architecture }}"
+      kernel: "{{ ansible_kernel }}"
+      ip_address: "{{ ansible_default_ipv4.address }}"
+

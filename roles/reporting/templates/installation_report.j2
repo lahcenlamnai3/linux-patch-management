@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Installation Report</title>
+</head>
+<body>
+    <h1>Linux Updates Installation Report</h1>
+
+    {% for server in groups['linuxserver'] %}
+    {% set results = hostvars[server].updates_verification | default({}) %}
+
+    <h2>Server: {{ server }}</h2>
+
+    {% if results | length > 0 %}
+    <table border="1" cellpadding="5">
+        <tr>
+            <th>Package</th>
+            <th>Old Version</th>
+            <th>New Version</th>
+            <th>Status</th>
+        </tr>
+
+        {% for package, details in results | dictsort %}
+        <tr>
+            <td>{{ package }}</td>
+            <td>{{ details.before }}</td>
+            <td>{{ details.after }}</td>
+            <td>{{ details.status }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    {% else %}
+    <p>No installation results available.</p>
+    {% endif %}
+
+    {% endfor %}
+</body>
+</html>

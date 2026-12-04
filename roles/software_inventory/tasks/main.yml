@@ -1,0 +1,8 @@
+---
+- name: collect installed packages informations
+  ansible.builtin.package_facts:
+    manager: "{{ software_package_manager }}"  # les informations sont stockees dans le variable ansible_facts.packages.
+
+- name: store software information
+  ansible.builtin.set_fact:
+    software_inventory: "{{ ansible_facts.packages }}"

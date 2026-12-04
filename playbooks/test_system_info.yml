@@ -1,0 +1,15 @@
+---
+- name: tester les roles ...
+  hosts: linuxserver
+  become: true
+  gather_facts: false
+  vars_files:
+    - ../vars/updates.yml
+  roles:
+    - system_info
+    - software_inventory
+    - services_inventory
+    - updates_check
+    - updates_install
+    - updates_verify
+    - reporting

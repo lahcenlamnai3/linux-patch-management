@@ -1,0 +1,33 @@
+---
+- name: Validate software inventory availability
+  ansible.builtin.assert:
+    that:
+      - software_inventory is defined
+      - updates_to_install is defined
+    fail_msg: "Software inventory or package selection is missing."
+
+- name: Store selected packages versions before update
+  ansible.builtin.set_fact:
+    packages_before_update: >-         # >- : Symbole YAML qui permet d'écrire une longue expression Jinja2 sur plusieurs lignes
+      {{
+        packages_before_update | default({}) |
+        combine({
+          item: (
+            software_inventory[item][0].version
+            if item in software_inventory
+            else 'NOT_INSTALLED'
+          )
+        })
+      }}
+  loop: "{{ updates_to_install }}"
+  when: updates_to_install | length > 0
+
+- name: Install selected package updates
+  ansible.builtin.apt:
+    name: "{{ updates_to_install }}"
+    state: latest
+    only_upgrade: true
+    update_cache: true
+    cache_valid_time: 3600
+  when: updates_to_install | length > 0
+

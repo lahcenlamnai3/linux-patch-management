@@ -1,0 +1,16 @@
+---
+- name: Update APT package cache
+  ansible.builtin.apt:
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Check available package updates
+  ansible.builtin.command:
+    cmd: apt list --upgradable
+  register: apt_updates_result
+  changed_when: false
+
+- name: Store available updates
+  ansible.builtin.set_fact:
+    updates_available: "{{ apt_updates_result.stdout_lines | select('match', '^[^/]+/') | list }}"
+

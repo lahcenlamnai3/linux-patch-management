@@ -1,0 +1,6 @@
+
+---
+# Reports directories
+report_inventory_dir: "{{ playbook_dir }}/../reports/inventory"
+report_updates_dir: "{{ playbook_dir }}/../reports/updates"
+report_installations_dir: "{{ playbook_dir }}/../reports/installations"

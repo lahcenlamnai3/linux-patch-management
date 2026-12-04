@@ -1,0 +1,49 @@
+---
+- name: Collect installed packages after update
+  ansible.builtin.package_facts:
+    manager: auto
+
+- name: Store selected packages versions after update
+  ansible.builtin.set_fact:
+    packages_after_update: >-
+      {{
+        packages_after_update | default({}) |
+        combine({
+          item: (
+            ansible_facts.packages[item][0].version
+            if item in ansible_facts.packages
+            else 'NOT_INSTALLED'
+          )
+        })
+      }}
+  loop: "{{ updates_to_install }}"
+  when: updates_to_install | length > 0
+
+- name: Display packages versions after update
+  ansible.builtin.debug:
+    var: packages_after_update
+- name: Compare package versions
+  ansible.builtin.set_fact:
+    updates_verification: >-
+      {{
+        updates_verification | default({}) |
+        combine({
+          item: {
+            'before': packages_before_update[item],
+            'after': packages_after_update[item],
+            'status': (
+              'UPDATED'
+              if packages_before_update[item] != packages_after_update[item]
+              else 'UNCHANGED'
+            )
+          }
+        })
+      }}
+  loop: "{{ updates_to_install }}"
+  when:
+    - item in packages_before_update
+    - item in packages_after_update
+
+- name: Display updates verification
+  ansible.builtin.debug:
+    var: updates_verification

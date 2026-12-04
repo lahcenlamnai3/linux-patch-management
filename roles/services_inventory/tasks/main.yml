@@ -1,0 +1,8 @@
+---
+
+- name: Collect service information
+  ansible.builtin.service_facts:
+ 
+- name: Store services inventory
+  ansible.builtin.set_fact:
+    services_inventory: "{{ ansible_facts.services }}"

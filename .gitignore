@@ -1,0 +1,21 @@
+# Ansible
+*.retry
+
+# Logs
+logs/
+*.log
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Secrets
+*.vault
+.env
+
+# Temporary files
+*.tmp
+*.swp
+*~

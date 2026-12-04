@@ -1,0 +1,8 @@
+---
+updates_to_install:
+#  - curl
+#  - 7zip
+  - wget
+  - python3
+  - openssl
+#  - *
